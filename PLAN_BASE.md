@@ -108,7 +108,7 @@ flowchart LR
 
 ### B. Selección Múltiple, Movimiento y Roles (`systems/input/selection_controller.gd`, `entities/units/unit.gd`)
 - **Pausa Táctica:** `Espacio` alterna `get_tree().paused`. Cámara, selección, órdenes y HUD usan `PROCESS_MODE_ALWAYS`; unidades, captura, IA y trampas usan `PROCESS_MODE_PAUSABLE`. Las órdenes emitidas durante la pausa calculan y dibujan la ruta inmediatamente y se ejecutan al despausar.
-- **Selección:** Clic izquierdo selecciona una unidad civil por radio de click; arrastrar clic izquierdo (>6 px) dibuja la caja de selección y selecciona todas las unidades de facción `CIVIC` dentro del rectángulo.
+- **Selección:** Clic izquierdo selecciona una unidad civil controlable; arrastrar (>6 px) selecciona las controlables dentro del rectángulo. Los reclutas en tránsito quedan excluidos hasta llegar a la plaza.
 - **Movimiento y recálculo en vivo:** Cada `Unit` guarda `path_cells: Array[Vector2i]` y `target_cell: Vector2i`. Al recibir `EventBus.grid_obstacles_changed`, si alguna celda restante de su `path_cells` fue bloqueada, invoca automáticamente `move_to_cell(target_cell)` y rodea la barricada por calles alternas.
 - **Y-Sort y Roles:** Todas las unidades viven bajo `EntitiesYSort` (`y_sort_enabled = true`) para ordenamiento 2.5D natural.
   - **Estudiante:** Alta velocidad, aporta captura en plaza y bono de moral.
@@ -116,7 +116,8 @@ flowchart LR
   - **Fuerzas de Choque:** Mayor blindaje (`armor` reduce daño recibido), dirigidas por `RegimeAI` para marchar hacia la plaza y dispersar/dañar civiles en rango.
 
 ### C. Sistema de Captura, Moral y "Evento Trampa" (`systems/capture/plaza_capture_zone.gd`, `systems/traps/trap_director.gd`)
-- **Captura y Sostén:** Evalúa unidades dentro de `plaza_cells`. Ventaja cívica incrementa `capture_progress` hasta 100%; al alcanzar 100% activa `hold_timer` de 60s. Si las fuerzas de choque superan a los civiles o expulsan a todos de la plaza, el progreso retrocede y pausa el sostén.
+- **Captura y sostén:** Con ventaja de poder cívico en `plaza_cells`, la captura sube hasta 100% y luego avanza el sostén de 60 s. El empate (incluida la plaza vacía) congela ambos. Con ventaja del régimen retrocede la captura, pero se conserva el tiempo de sostén ganado.
+- **Moral actual:** Cada golpe a un civil resta 0,6 puntos; cada baja de estudiante o recluta resta 16 y cada baja médica, 22. Con ventaja del régimen se pierden 0,9 puntos/s por unidad de diferencia de poder. Con ventaja cívica, cada estudiante en plaza recupera 0,45 puntos/s y cada médico 0,25, hasta el máximo.
 - **Disparador al 50%:** Al cruzar `capture_progress >= 50.0`, `PlazaCaptureZone` emite `capture_threshold_reached(50.0)`.
 - **Trampas del Régimen:**
   - **Barricada Sorpresa:** `TrapDirector` llama a `district_map.set_cells_blocked(trap.affected_cells, true)` bloqueando el acceso principal a la plaza (dejando libres las avenidas alternas), dispara alerta roja en HUD y opcionalmente envía un refuerzo menor de Fuerzas de Choque.
@@ -159,6 +160,9 @@ El selector abre esta escena con el distrito elegido:
 - [x] **4. Unidades y roles (`build-units-roles`):** Implementar `Unit` base con `Y-Sort`, seguimiento/recálculo `AStarGrid2D`, Estudiante, Médico (curación en área) y Fuerzas de Choque (dispersión/blindaje).
 - [x] **5. Captura, Trampas e IA (`build-capture-traps-ai`):** Implementar `PlazaCaptureZone` (captura 0-100% + sostén 60s + moral), `TrapDirector` (Barricada al 50% + Apagón/`VisionOverlay`) y `RegimeAI`.
 - [x] **6. HUD, datos de Caracas y verificación (`build-hud-scenes-verify`):** Construir `HUD`, recursos `.tres` de Caracas, escenas `.tscn` listas para caja gris y validar integridad completa en Godot 4.
+- [x] **7. Selector y distritos:** Plaza Central y Paseo del Este con vista previa, reinicio del distrito y regreso al menú.
+- [x] **8. Campus y reclutas:** Reservas, salidas en grupos, tránsito autónomo, curación por proximidad, bajas con coste de moral e incorporación al llegar.
+- [x] **9. Presentación y pruebas:** Diorama con edificios, vegetación y miniaturas animadas; HUD de campus y prueba de flujo de ambos distritos en Godot 4.8.
 
 ---
 
@@ -168,3 +172,30 @@ El selector abre esta escena con el distrito elegido:
 - Sintaxis y coherencia de referencias entre `project.godot`, todos los `.gd`, `.tres` y `.tscn` (limpios para Godot 4.3+).
 - Controles operativos tanto en tiempo real como en pausa táctica: selección individual y por caja, movimiento en formación con clic derecho, pausa con Espacio, cámara con WASD/clic central.
 - Flujo completo reproducible de principio a fin: captura 0% -> 50% (Barricada bloquea `AStarGrid2D` + recálculo en vivo / Apagón reduce visión) -> 100% -> sostén 60s -> Victoria (y condición de Derrota por 0 civiles o moral 0).
+
+---
+
+## 7. Próxima iteración propuesta — Dividir la atención sin perder la plaza
+
+**Pendiente de implementación.** Conservar las condiciones de victoria, la pausa y el carácter civil del juego. Probar primero los controles y después subir la dificultad. Las cifras siguientes son valores iniciales de prueba.
+
+### A. Grupos y selección por rol
+- [ ] `Shift + clic` alterna una unidad; `Shift + arrastre` suma unidades. Doble clic selecciona las controlables del mismo rol visibles en pantalla.
+- [ ] `Ctrl + 1…5` guarda la selección; `1…5` recupera el grupo; doble pulsación centra la cámara. Una unidad puede pertenecer a varios grupos. Eliminar bajas de todos los grupos y limpiar los grupos al cambiar o reiniciar distrito.
+- [ ] Botones del HUD **Estudiantes** y **Médicos** seleccionan a todos los disponibles del rol, incluso fuera de pantalla. Mostrar cantidad, heridos y reclutas en tránsito por separado. Los recién incorporados aparecen en el filtro, sin alterar grupos guardados.
+
+### B. Micromanejo en pausa y en tiempo real
+- [ ] `Shift + clic derecho` añade destinos numerados; clic derecho normal sustituye la cola. Si cambia el mapa, recalcular la ruta y avisar si un destino queda inaccesible.
+- [ ] **Escoltar:** con un médico seleccionado, clic derecho sobre un recluta para seguir a su grupo y curar por proximidad. Finalizar al llegar el último superviviente, perder el grupo o recibir otra orden. El médico queda disponible donde terminó.
+- [ ] **Decisión de ejemplo:** grupo 1 sostiene la plaza con estudiantes y un médico; grupo 2 escolta desde el campus con el segundo médico; grupo 3 queda disponible para responder a eventos. Mostrar el radio de curación al seleccionar un médico.
+
+### C. Dificultad por distrito y moral
+- [ ] **Plaza Central:** conservar la trampa del 50%. Cuando resten 40 s de sostén, activar una sola vez **«Falso comunicado»**: el gobierno anuncia que la concentración se disolvió. Marcar una radio vecinal accesible fuera de la plaza. Hay 15 s para que un estudiante controlable permanezca allí 3 s consecutivos y desmienta el mensaje. Éxito: se evita la pérdida. Fallo: −12 de moral una sola vez. Sin radio accesible, omitir el evento.
+- [ ] **Paseo del Este:** añadir al comunicado la **presencia de un tanque** cuando resten 20 s de sostén. Avisar 5 s antes y sombrear un sector parcial de la plaza durante 10 s. Mientras haya civiles dentro del sector, suspender la regeneración de moral y descontar 1 punto/s en total, no por persona. Salir del sector detiene el efecto. Dejar espacio suficiente para seguir capturando; el tanque no causa daño directo ni añade poder de captura.
+- [ ] **Reglas comunes:** usar segundos de simulación. La pausa congela los eventos y permite dar órdenes. Si se pierde la plaza, los eventos activos siguen su curso, pero no se repiten al recuperarla. No solapar crisis: aplazar la siguiente hasta que termine la anterior. Mostrar en el HUD la causa del cambio de moral, el tiempo restante y cómo evitarlo.
+
+### D. Orden de implementación y validación
+1. Ampliar `SelectionController` y el HUD. Probar grupos mixtos, bajas, incorporación de reclutas y órdenes en pausa.
+2. Añadir cola y escolta en `Unit`. Probar desvíos por barricada, cancelación y pérdida del grupo escoltado.
+3. Ampliar `TrapEventData` y `TrapDirector` con disparadores por tiempo restante de sostén, además del umbral actual de captura. Configurar zonas y costes por distrito. Centralizar el cálculo de regeneración en `PlazaCaptureZone`.
+4. Probar éxito y fallo del comunicado, pausa a mitad de evento, pérdida y recuperación de plaza, y el mismo coste de presión con uno o varios civiles. Comparar partidas con el grupo unido y dividido antes de aumentar el daño o reducir las reservas.
