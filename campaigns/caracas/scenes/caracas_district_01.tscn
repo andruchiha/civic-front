@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://systems/map/district_map.gd" id="1_map"]
+[ext_resource type="Resource" path="res://campaigns/caracas/data/caracas_district_01.tres" id="2_data"]
+
+[node name="DistrictMap" type="Node2D"]
+script = ExtResource("1_map")
+district_data = ExtResource("2_data")
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = -10
+
+[node name="ObstaclesLayer" type="TileMapLayer" parent="."]
+y_sort_enabled = true

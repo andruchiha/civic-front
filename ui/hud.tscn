@@ -1,0 +1,287 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CampusPin" type="Button" parent="RootControl"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 32)
+text = "+  Campus"
+
+[node name="TopStatusPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 285.0
+
+[node name="Margin" type="MarginContainer" parent="RootControl/TopStatusPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/TopStatusPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DistrictLabel" type="Label" parent="RootControl/TopStatusPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Plaza Central"
+
+[node name="CaptureValueLabel" type="Label" parent="RootControl/TopStatusPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Captura Plaza: 0%"
+
+[node name="CaptureBar" type="ProgressBar" parent="RootControl/TopStatusPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="HoldLabel" type="Label" parent="RootControl/TopStatusPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sostener Plaza: 60.0s / 60s"
+
+[node name="MoraleValueLabel" type="Label" parent="RootControl/TopStatusPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Moral Popular: 100%"
+
+[node name="MoraleBar" type="ProgressBar" parent="RootControl/TopStatusPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="PauseBanner" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -221.0
+offset_top = 125.0
+offset_right = 221.0
+offset_bottom = 164.0
+grow_horizontal = 2
+
+[node name="PauseLabel" type="Label" parent="RootControl/PauseBanner"]
+modulate = Color(1, 0.85, 0.35, 1)
+layout_mode = 2
+text = "PAUSA TÁCTICA     /     Espacio para reanudar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AlertPanel" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 18.0
+offset_right = 260.0
+offset_bottom = 96.0
+grow_horizontal = 2
+
+[node name="Margin" type="MarginContainer" parent="RootControl/AlertPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/AlertPanel/Margin"]
+layout_mode = 2
+
+[node name="AlertTitleLabel" type="Label" parent="RootControl/AlertPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ALERTA DEL REGIMEN"
+horizontal_alignment = 1
+
+[node name="AlertBodyLabel" type="Label" parent="RootControl/AlertPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Descripcion del evento trampa."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TopRightTools" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 18.0
+offset_right = -18.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="RootControl/TopRightTools"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/TopRightTools/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PauseButton" type="Button" parent="RootControl/TopRightTools/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Pausa [Espacio]"
+
+[node name="DistrictsButton" type="Button" parent="RootControl/TopRightTools/Margin/VBox"]
+unique_name_in_owner = true
+text = "Distritos"
+
+[node name="TestBarricadeButton" type="Button" parent="RootControl/TopRightTools/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Probar barricada"
+
+[node name="TestBlackoutButton" type="Button" parent="RootControl/TopRightTools/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Probar apagón"
+
+[node name="RestartButton" type="Button" parent="RootControl/TopRightTools/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Reiniciar distrito"
+
+[node name="CampusPanel" type="PanelContainer" parent="RootControl"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_vertical = 0
+
+[node name="Column" type="VBoxContainer" parent="RootControl/CampusPanel"]
+theme_override_constants/separation = 6
+
+[node name="CampusTitle" type="Label" parent="RootControl/CampusPanel/Column"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+
+[node name="CampusStatus" type="Label" parent="RootControl/CampusPanel/Column"]
+unique_name_in_owner = true
+
+[node name="RecruitButton" type="Button" parent="RootControl/CampusPanel/Column"]
+unique_name_in_owner = true
+text = "Reclutar estudiantes"
+
+[node name="BottomInfoPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -84.0
+offset_right = 622.0
+offset_bottom = -18.0
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="RootControl/BottomInfoPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/BottomInfoPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SelectionLabel" type="Label" parent="RootControl/BottomInfoPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Selecciona estudiantes o médicos"
+
+[node name="ControlsHintLabel" type="Label" parent="RootControl/BottomInfoPanel/Margin/VBox"]
+modulate = Color(0.82, 0.86, 0.92, 0.9)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Clic o arrastre: seleccionar    /    Clic derecho: mover    /    WASD y rueda: cámara"
+
+[node name="EndOverlay" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -100.0
+offset_right = 220.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="RootControl/EndOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/EndOverlay/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="EndTitleLabel" type="Label" parent="RootControl/EndOverlay/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VICTORIA CIVICA"
+horizontal_alignment = 1
+
+[node name="EndReasonLabel" type="Label" parent="RootControl/EndOverlay/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resultado de la operacion."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="RootControl/EndOverlay/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Jugar de nuevo"
+
+[node name="BackButton" type="Button" parent="RootControl/EndOverlay/Margin/VBox"]
+unique_name_in_owner = true
+text = "Elegir otro distrito"

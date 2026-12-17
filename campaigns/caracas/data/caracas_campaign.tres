@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CampaignData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://core/resources/campaign_data.gd" id="1_campaign"]
+[ext_resource type="Resource" path="res://campaigns/caracas/data/caracas_district_01.tres" id="2_district"]
+[ext_resource type="Resource" path="res://campaigns/caracas/data/caracas_district_02.tres" id="3_district"]
+
+[resource]
+script = ExtResource("1_campaign")
+campaign_id = &"caracas_era_chavez"
+city_name = "Caracas"
+era_title = "Campaña 1: Era Chávez"
+description = "Distritos ficticios inspirados en Caracas."
+districts = Array[Resource]([ExtResource("2_district"), ExtResource("3_district")])

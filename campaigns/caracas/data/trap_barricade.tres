@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TrapEventData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/trap_event_data.gd" id="1_trap"]
+
+[resource]
+script = ExtResource("1_trap")
+id = &"caracas_barricade_50"
+title = "Barricada sorpresa"
+description = "La avenida sur está cerrada. Los estudiantes tomarán las calles laterales."
+trap_type = 0
+trigger_capture_percent = 50.0
+one_shot = true
+affected_cells = Array[Vector2i]([Vector2i(10, 15), Vector2i(11, 15), Vector2i(12, 15)])
+reinforcement_cells = Array[Vector2i]([Vector2i(11, 2)])
+vision_multiplier = 1.0
+duration_seconds = 0.0

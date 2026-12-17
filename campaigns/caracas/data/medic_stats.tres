@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/unit_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"medic"
+display_name = "Medico / Primeros Auxilios"
+faction = 0
+role = 1
+max_hp = 90.0
+move_speed = 105.0
+armor = 0.5
+vision_radius = 205.0
+capture_power = 0.6
+morale_bonus_per_sec = 0.25
+morale_loss_on_death = 22.0
+attack_damage = 0.0
+attack_range = 0.0
+attack_cooldown = 1.5
+heal_amount = 18.0
+heal_radius = 96.0
+heal_cooldown = 1.5
+body_color = Color(0.18, 0.74, 0.46, 1)
+accent_color = Color(0.96, 1, 0.97, 1)
+short_tag = "MED"
+selection_radius = 18.0

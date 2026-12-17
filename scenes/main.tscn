@@ -1,0 +1,57 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://systems/camera/tactical_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://campaigns/caracas/scenes/caracas_district_01.tscn" id="3_district"]
+[ext_resource type="Script" path="res://systems/capture/plaza_capture_zone.gd" id="4_capture"]
+[ext_resource type="Script" path="res://systems/traps/trap_director.gd" id="5_traps"]
+[ext_resource type="Script" path="res://systems/ai/regime_ai.gd" id="6_ai"]
+[ext_resource type="Script" path="res://systems/traps/vision_overlay.gd" id="7_vision"]
+[ext_resource type="Script" path="res://systems/input/selection_controller.gd" id="8_sel"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="9_hud"]
+[ext_resource type="Script" path="res://systems/recruitment/campus.gd" id="10_campus"]
+[ext_resource type="Script" path="res://ui/map_table.gd" id="11_table"]
+
+[node name="Main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="TacticalCamera" type="Camera2D" parent="."]
+process_mode = 3
+script = ExtResource("2_cam")
+
+[node name="DistrictMap" parent="." instance=ExtResource("3_district")]
+
+[node name="MapTable" type="Node2D" parent="."]
+z_index = -20
+script = ExtResource("11_table")
+
+[node name="EntitiesYSort" type="Node2D" parent="."]
+process_mode = 1
+y_sort_enabled = true
+
+[node name="SimulationSystems" type="Node" parent="."]
+process_mode = 1
+
+[node name="Campus" type="Node" parent="SimulationSystems"]
+script = ExtResource("10_campus")
+
+[node name="PlazaCaptureZone" type="Node2D" parent="SimulationSystems"]
+script = ExtResource("4_capture")
+
+[node name="TrapDirector" type="Node" parent="SimulationSystems"]
+script = ExtResource("5_traps")
+
+[node name="RegimeAI" type="Node" parent="SimulationSystems"]
+script = ExtResource("6_ai")
+
+[node name="VisionOverlay" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("7_vision")
+
+[node name="SelectionController" type="Node2D" parent="."]
+process_mode = 3
+z_index = 100
+script = ExtResource("8_sel")
+
+[node name="HUD" parent="." instance=ExtResource("9_hud")]

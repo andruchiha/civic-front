@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/unit_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"student"
+display_name = "Estudiante"
+faction = 0
+role = 0
+max_hp = 95.0
+move_speed = 122.0
+armor = 0.0
+vision_radius = 220.0
+capture_power = 1.4
+morale_bonus_per_sec = 0.45
+morale_loss_on_death = 16.0
+attack_damage = 5.0
+attack_range = 42.0
+attack_cooldown = 1.25
+heal_amount = 0.0
+heal_radius = 0.0
+heal_cooldown = 1.5
+body_color = Color(0.22, 0.56, 0.96, 1)
+accent_color = Color(0.95, 0.97, 1, 1)
+short_tag = "EST"
+selection_radius = 18.0

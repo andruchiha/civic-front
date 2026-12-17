@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TrapEventData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/trap_event_data.gd" id="1_trap"]
+
+[resource]
+script = ExtResource("1_trap")
+id = &"caracas_blackout_80"
+title = "Apagón y censura"
+description = "Corte eléctrico en el distrito. La visibilidad se reduce durante 25 segundos."
+trap_type = 1
+trigger_capture_percent = 80.0
+one_shot = true
+affected_cells = Array[Vector2i]([])
+reinforcement_cells = Array[Vector2i]([])
+vision_multiplier = 0.42
+duration_seconds = 25.0
